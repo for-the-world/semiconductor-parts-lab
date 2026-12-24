@@ -1,0 +1,18 @@
+{
+  "name": "quality-tracker",
+  "version": "1.0.0",
+  "description": "Trace a simulated ESC particle excursion from the first customer alert through corrective action and change review",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/check.cjs",
+    "smoke": "node scripts/smoke.cjs",
+    "examples": "node scripts/examples.cjs build/examples",
+    "portable": "node scripts/portable.cjs build",
+    "video": "node scripts/render.cjs build",
+    "stills": "node scripts/render.cjs build --stills"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07131f">
+<title>半导体设备零部件工程作品集 · Parts Lab</title>
+<meta name="description" content="四支短片和四个可交互的工程案例。对照公开专利数据和模拟记录，探索石英件清洗、氧化钇喷涂、双因素试验及静电吸盘颗粒异常。">
+<meta property="og:title" content="半导体设备零部件工程作品集 · Parts Lab">
+<meta property="og:description" content="从一张残留表到一份 8D 报告，查看四个可交互的工程案例。">
+<meta property="og:image" content="https://for-the-world.github.io/semiconductor-parts-lab/assets/cover.jpg">
+<meta property="og:url" content="https://for-the-world.github.io/semiconductor-parts-lab/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/main.css">
+<script defer src="projects/quality-tracker/art.js"></script>
+<script defer src="assets/stack.js"></script>
+<script defer src="assets/main.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3q0-.9.9-.4l14.3 8.8q.9.6 0 1.2L6.9 21.4q-.9.5-.9-.4Z"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m6 6-5 6 5 6M18 6l5 6-5 6M15 3 9 21"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+<a class="skip" href="#projects">跳至项目</a>
+<div class="mast">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><g stroke="#76f3d6" stroke-width="2.35"><ellipse cx="20" cy="11" rx="16.7" ry="6"/><path d="M3.3 18.8c0 8.4 33.4 8.4 33.4 0M3.3 26.5c0 8.4 33.4 8.4 33.4 0" stroke-linecap="round"/></g><circle cx="28" cy="10.8" r="2.3" fill="#ffc17a"/></svg>Parts Lab</a>
+<nav aria-label="站点导航"><a href="#projects">项目一览</a><a href="#guide">案例导览</a><a href="#sources">数据来源</a><a class="github" href="https://github.com/for-the-world/semiconductor-parts-lab" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#code"/></svg>GitHub <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></nav>
+</div></header>
+<main class="wrap lead">
+<div class="intro">
+<p class="eyebrow"><i></i> SEMICONDUCTOR ENGINEERING</p>
+<h1>半导体设备零部件<br><em>工程作品集</em></h1>
+<p class="desc">从石英件清洗、氧化钇涂层到工艺验证和异常追踪。<br class="wide">看四支短片，也可以亲手分析数据，检验工程判断。</p>
+<div class="actions"><button class="primary" data-film="0"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>播放合集<small>05:39</small></button><a class="secondary" href="#projects">浏览项目 <svg class="ico" aria-hidden="true"><use href="#down"/></svg></a></div>
+</div>
+<figure>
+<canvas id="assembly" width="1600" height="1228" aria-label="监控片与静电吸盘的分解示意图">静电吸盘与监控片</canvas>
+<button id="assemble" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#layers"/></svg><span>合拢组件</span></button>
+</figure>
+</main>
+</div>
+<div class="wrap">
+<section id="projects" aria-labelledby="works">
+<div class="section-head"><h2 id="works">项目一览</h2><span class="micro">01 – 04 &nbsp; / &nbsp; PROJECTS</span></div>
+<div class="grid">
+<article id="quartz-rinse">
+<button class="poster" data-film="0" data-seconds="60" data-slug="quartz-rinse" aria-label="播放短片《石英件清洗与残留分析》，时长 01:00">
+<img src="assets/quartz-rinse.webp" width="1280" height="600" alt="流水冲洗透明石英环">
+<span class="num">01 <b>/</b> CLEANING</span>
+<span class="play"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>01:00</span>
+</button>
+<div class="copy"><span class="data">公开数据</span>
+<h3>石英件清洗与残留分析</h3><p>清洗后的 15 种金属离子里，哪一种残留最高？逐格核对四组前后读数，再看哪些条件影响了比较。</p>
+<div class="links"><a class="enter" href="projects/quartz-rinse/index.html#data">进入交互 <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="#case-1">项目介绍</a><a href="https://github.com/for-the-world/semiconductor-parts-lab/tree/main/projects/quartz-rinse" target="_blank" rel="noopener noreferrer">源码 <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></div></div>
+</article>
+<article id="coating-lab">
+<button class="poster" data-film="1" data-seconds="76" data-slug="coating-lab" aria-label="播放短片《氧化钇等离子喷涂》，时长 01:16">
+<img src="assets/coating-lab.webp" width="1280" height="600" alt="喷涂颗粒撞击涂层表面的剖面示意">
+<span class="num">02 <b>/</b> COATING</span>
+<span class="play"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>01:16</span>
+</button>
+<div class="copy"><span class="data">公开数据 · 合成截面</span>
+<h3>氧化钇等离子喷涂</h3><p>孔隙率低，刻蚀速率就一定低吗？拆开双层涂层，调整孔隙识别阈值，再用公开样件核对这个判断。</p>
+<div class="links"><a class="enter" href="projects/coating-lab/index.html#stack">进入交互 <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="#case-2">项目介绍</a><a href="https://github.com/for-the-world/semiconductor-parts-lab/tree/main/projects/coating-lab" target="_blank" rel="noopener noreferrer">源码 <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></div></div>
+</article>
+<article id="process-doe">
+<button class="poster" data-film="2" data-seconds="95" data-slug="process-doe" aria-label="播放短片《工艺 DOE · 缺失的第四组》，时长 01:35">
+<img src="assets/process-doe.webp" width="1280" height="600" alt="双因素试验的四种组合与交互作用图">
+<span class="num">03 <b>/</b> EXPERIMENT DESIGN</span>
+<span class="play"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>01:35</span>
+</button>
+<div class="copy"><span class="data">公开数据 · 模拟试验</span>
+<h3>工艺 DOE · 缺失的第四组</h3><p>四组试验缺了一组，还能判断固含量的影响吗？拖动假设值观察两条线，再设计按试验日分组的验证方案。</p>
+<div class="links"><a class="enter" href="projects/process-doe/index.html#gap">进入交互 <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="#case-3">项目介绍</a><a href="https://github.com/for-the-world/semiconductor-parts-lab/tree/main/projects/process-doe" target="_blank" rel="noopener noreferrer">源码 <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></div></div>
+</article>
+<article id="quality-tracker">
+<button class="poster" data-film="3" data-seconds="108" data-slug="quality-tracker" aria-label="播放短片《静电吸盘颗粒异常追踪》，时长 01:48">
+<img src="assets/quality-tracker.webp" width="1280" height="600" alt="静电吸盘和带有颗粒标记的监控片">
+<span class="num">04 <b>/</b> QUALITY CONTROL</span>
+<span class="play"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>01:48</span>
+</button>
+<div class="copy"><span class="data">模拟案例</span>
+<h3>静电吸盘颗粒异常追踪</h3><p>A2 机台的六片监控片全部超限，能直接归因于清洗吗？追溯部件去向，安排交叉复验，再核对变更结果。</p>
+<div class="links"><a class="enter" href="projects/quality-tracker/index.html#trace">进入交互 <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="#case-4">项目介绍</a><a href="https://github.com/for-the-world/semiconductor-parts-lab/tree/main/projects/quality-tracker" target="_blank" rel="noopener noreferrer">源码 <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></div></div>
+</article>
+</div>
+</section>
+<section id="guide" aria-labelledby="guide-head">
+<div class="section-head"><h2 id="guide-head">案例导览</h2><span class="micro">WALKTHROUGH</span></div>
+<details id="case-1" open>
+<summary><span class="micro">01</span><span class="topic">清洗</span><strong>从去除率回到残留量</strong><span class="plus"></span></summary>
+<div class="inner"><p>切换到清洗后浓度，点击实施例 2 的 Ni。镍浓度由 15.950 降到 0.011 ppb。即便去除率约为 99.93%，镍仍是这一组残留最高的元素。</p><p>四组中，实施例 2 的最高残留最低。配方与时长同时变化，单靠这张表无法分离时长的影响。</p>
+<div class="route"><a href="projects/quartz-rinse/index.html#data">分析 60 对读数<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a><a href="projects/quartz-rinse/index.html#test">查看验证计划<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div></details>
+<details id="case-2" >
+<summary><span class="micro">02</span><span class="topic">涂层</span><strong>找一对能检验判断的样件</strong><span class="plus"></span></summary>
+<div class="inner"><p>进入性能对比，选择「晶相与刻蚀」，比较实施例 2 和 3。孔隙率从 0.60% 增至 0.75%，刻蚀速率却从 2.10 降至 1.45 nm/min。</p><p>这对样件说明单靠孔隙率无法排出耐刻蚀性的先后。另一个页面的截面为合成图，只用于练习测量。</p>
+<div class="route"><a href="projects/coating-lab/index.html#compare">对比样件<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a><a href="projects/coating-lab/index.html#pores">测量孔隙<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a><a href="projects/coating-lab/index.html#stack">拆解涂层<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div></details>
+<details id="case-3" >
+<summary><span class="micro">03</span><span class="topic">试验设计</span><strong>用一个缺失值检验工艺判断</strong><span class="plus"></span></summary>
+<div class="inner"><p>将第四组的假设值从 0.80 调至 2.10 nm/min。两条平行线变成相反的斜率，固含量在两种功率下的影响分别为 −0.65 和 +0.65 nm/min。</p><p>平均效应为零仍可能存在交互作用。第四个值是假设，后续效应分析另用一套模拟数据。</p>
+<div class="route"><a href="projects/process-doe/index.html#gap">调整缺失值<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a><a href="projects/process-doe/index.html#plan">生成试验表<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a><a href="projects/process-doe/index.html#effects">查看效应<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div></details>
+<details id="case-4" >
+<summary><span class="micro">04</span><span class="topic">质量追踪</span><strong>决定何时可以关闭一项异常</strong><span class="plus"></span></summary>
+<div class="inner"><p>先在上机追溯中切换机台和装配组，两种分组都能解释首轮差异。查看交叉复验，再进入变更追踪，开启「模拟复发」。</p><p>最后一片从 8 升到 28，虽然均值仅 10.7，单片仍超过模拟上限 20。流程退回 G2，8D 报告同步更新。</p>
+<div class="route"><a href="projects/quality-tracker/index.html#trace">核对履历<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a><a href="projects/quality-tracker/index.html#test">交叉复验<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a><a href="projects/quality-tracker/index.html#change">模拟复发<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a><a href="projects/quality-tracker/index.html#report">打开 8D<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div></details>
+</section>
+<section id="sources" aria-labelledby="sources-head">
+<div class="section-head"><h2 id="sources-head">数据来源</h2><span class="micro">REFERENCES</span></div>
+<div class="notes"><div><h3>公开资料</h3>
+<p>石英件清洗数据取自 <a href="https://patents.google.com/patent/CN115069636A/zh">CN115069636A</a>。氧化钇涂层项目分别引用 <a href="https://patents.google.com/patent/CN118086820B/zh">CN118086820B</a> 和 <a href="https://patents.google.com/patent/CN117626159A/zh">CN117626159A</a>，后者也提供了试验设计的三组起始数据。</p></div>
+<div><h3>示意与模拟</h3><p>动画和模型为原理示意。试验设计中的补值与模拟读数、质量追踪中的全部记录和客户对话仅用于练习。作品未在产线验证，不能作为操作规程、验收标准或量产结论。</p></div></div>
+</section>
+<footer><span>Parts Lab &nbsp; / &nbsp; <a href="https://github.com/for-the-world/semiconductor-parts-lab/blob/main/LICENSE">MIT License</a></span><a href="#top">回到顶部 ↑</a></footer>
+</div>
+<dialog id="cinema" aria-labelledby="now">
+<div class="player-head"><span class="micro" id="count"></span><h2 id="now">短片合集</h2><button id="close" aria-label="关闭播放器" autofocus><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div>
+<video id="film" preload="none" controls muted playsinline></video>
+<div class="player-info"><span id="status" role="status">无声短片 · 按顺序连播</span><a id="mp4" target="_blank" rel="noopener">打开 MP4 <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a><a class="enter" id="try">进入交互 <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="playlist" aria-label="切换短片">
+<button data-film="0"><span>01</span> 清洗<small>01:00</small></button>
+<button data-film="1"><span>02</span> 涂层<small>01:16</small></button>
+<button data-film="2"><span>03</span> 试验设计<small>01:35</small></button>
+<button data-film="3"><span>04</span> 质量追踪<small>01:48</small></button>
+</div>
+</dialog>
+</body>
+</html>

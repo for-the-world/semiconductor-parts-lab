@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Quality Tracker · 静电吸盘异常追踪</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lab-return" style="background:#07131f;border-bottom:1px solid #233948"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;font:14px/1.6 system-ui,sans-serif"><a style="padding:9px 0" href="../../index.html#projects">← 返回工程作品集</a><a style="padding:9px 0;color:#c3d9e8" href="../../index.html?film=4">▶ 第 04 期短片</a></div></div>
+<header><div class="wrap head">
+<a class="logo" href="#film"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="23" cy="24" r="20" fill="none" stroke="#64e2d0" stroke-width="3"/><circle cx="23" cy="24" r="12" fill="none" stroke="#50819c" stroke-width="2"/><path d="M11 24 20 32 39 10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="40" cy="10" r="5" fill="#ff8a76"/></svg>Quality Tracker</a>
+<nav aria-label="内容"><a href="#film">案例动画</a><a href="#trace">上机追溯</a><a href="#test">交叉复验</a><a href="#change">变更追踪</a><a href="#report">8D 报告</a></nav>
+<button id="sources" class="link">资料来源 ↗</button>
+</div></header>
+<main class="wrap">
+<noscript>打开浏览器的 JavaScript 功能后即可运行离线演示。</noscript>
+<section id="film">
+<div class="stage">
+<div class="player" id="player">
+<canvas id="screen" width="1600" height="900" tabindex="0" aria-label="颗粒异常追踪动画。按空格播放或暂停，左右方向键快退或快进五秒。"></canvas>
+<div class="controls">
+<button id="play" class="accent">播放</button><span class="numeric" id="clock">00:00</span>
+<input type="range" aria-label="视频进度" id="scrub" min="0" max="108" step="0.01" value="0">
+<span class="numeric length">01:48</span>
+<select aria-label="播放速度" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="full">全屏</button>
+</div>
+</div>
+<aside class="chapters">
+<p class="eyebrow">PROCESS FILM &nbsp;/&nbsp; 04</p><h1>六片全部超限</h1>
+<div id="chapters"></div>
+<p class="limit">点击章节跳转。情景、读数和时限为教学模拟，未使用企业现场数据。</p>
+</aside>
+</div>
+<div class="caption"><p id="spoken" aria-live="polite"></p><a href="#trace">追溯 12 片记录 →</a></div>
+</section>
+
+<section id="trace" hidden>
+<div class="title"><div><p class="eyebrow">QT-04　/　教学模拟　·　01</p><h1>六条超限记录，集中在哪里？</h1></div><a href="#test">对照不同托盘 →</a></div>
+<div class="layout">
+<article class="panel">
+<div class="barHeader"><h2>首轮上机记录</h2><span class="badge warn">6 / 12 片超限</span></div>
+<p class="small mt">教学上限为每片新增 20 个颗粒。先切换分组，再点击编号查看对应部件和模拟图谱。</p>
+<div id="group" class="modes"></div>
+<div id="partRows"></div>
+<p id="clue" class="statement"></p>
+<details><summary>客户追问是否没洗干净，怎样回复？</summary><p id="initialReply"></p><button id="first">保存首报草稿</button></details>
+</article>
+<article class="panel scanPanel">
+<div class="barHeader"><h2 id="scanTitle"></h2><span id="scanFlag" class="badge"></span></div>
+<p id="serial" class="small mt"></p>
+<canvas id="scan" width="760" height="620" aria-label="监控片模拟点位图"></canvas>
+<div class="legend"><span>○ 原有点位</span><span id="newDot"></span></div>
+<label class="control" for="wipe">扫描显示范围 <output id="wval"></output></label>
+<input id="wipe" type="range" min="0" max="100" value="100">
+<div class="barHeader mt"><button id="before">只看原有点</button><button id="after">显示全部</button></div>
+<p class="small mt">点位为程序生成。滑块仅演示逐步显示，判定始终使用完整记录。</p>
+</article></div>
+</section>
+<section id="test" hidden>
+<div class="title"><div><p class="eyebrow">QT-04　/　教学模拟　·　02</p><h1>让机台、装配组和托盘交叉搭配</h1></div><a href="#change">评审变更 CR-04 →</a></div>
+<div class="layout">
+<article class="panel"><div class="barHeader"><h2>16 次交叉复验</h2><span class="badge">2 × 2 × 2　两轮</span></div>
+<p class="small mt">每格两次独立运行，显示每片新增颗粒的均值。切换行因素，查看同一组数据的不同切面。</p>
+<div id="compare" class="modes"></div>
+<div id="matrix"></div><div id="inspect" class="statement"></div>
+<div id="contrast"></div><p id="testClue" class="small mt"></p>
+</article>
+<article class="panel"><div class="barHeader"><h2>交替换垫复核</h2><span class="badge amber">T2 · 隔离台</span></div>
+<canvas id="fixture" width="780" height="360" aria-label="T2 转运托盘与衬垫示意"></canvas>
+<div id="periods"></div>
+<p id="padInfo" class="small mt"></p>
+<p class="statement">高计数随旧垫复现，优先核查接触转移。固定换垫顺序仍可能混入残留或时间影响，需要独立复核颗粒来源。</p>
+<details open><summary>发生路径和漏检原因有什么区别？</summary><p>发生路径要查颗粒来自哪里。漏检调查要查为何没有及时发现。本案例的旧版记录只有托盘编号，缺少衬垫履历及使用前复核项。</p></details>
+</article></div>
+</section>
+<section id="change" hidden>
+<div class="title"><div><p class="eyebrow">CR-04　/　教学模拟　·　03</p><h1>转运托盘衬垫变更追踪</h1></div><div class="actions">
+<button id="restore">导入存档</button><input type="file" id="file" hidden accept=".json,application/json"><button id="snapshot">保存进度</button><a href="#report">生成阶段报告 →</a></div></div>
+<div id="gates" aria-label="变更评审节点"></div>
+<div class="layout">
+<article class="panel">
+<div class="barHeader"><h2>试行后逐片验证</h2><span class="status badge"></span></div>
+<p class="small mt">F01 至 F03 各四片，逐片上限为 20 个。点击“模拟复发”仅将 V12 改为 28，观察评审状态。</p>
+<div class="actions mt"><button id="inject" class="danger">模拟复发</button><button id="normal">恢复基准读数</button><button id="clear">清空读数</button></div>
+<svg id="trend" role="img" aria-label="三批监控片颗粒计数" viewBox="0 0 720 272"></svg>
+<div id="totals"></div>
+<div id="entry"></div>
+<div id="verdict" class="statement"></div>
+</article>
+<article class="panel">
+<div class="barHeader"><h2 id="gateTitle"></h2><span id="stage" class="badge"></span></div>
+<p class="small mt" id="task"></p>
+<div class="pair"><label>责任人或角色<input id="owner" maxlength="48"></label><label>约定时限<input id="due" maxlength="40"></label></div>
+<label for="evidence">复核证据或处置摘要</label>
+<textarea rows="3" id="evidence" maxlength="320" placeholder="填写复核结果与证据编号"></textarea>
+<div class="actions mt"><button id="confirm" class="accent">完成本项演练</button><button id="fill">填入示例</button><button id="back">退回本项</button></div>
+<p id="why" class="small mt"></p>
+<p role="status" id="msg"></p>
+<details open><summary>最近操作</summary><ol id="log"></ol></details>
+<div class="actions mt"><button id="restart">从空白开始</button><button id="prefill">重载教学案例</button></div>
+<p class="small mt">初始案例已模拟确认前三项。五个节点参考 APQP 的风险与变更管理思路，由本案例自定义。保存 JSON 可在本机继续练习。</p>
+</article>
+</div>
+</section>
+<section id="report" hidden>
+<div class="title"><div><p class="eyebrow">QT-04　/　教学模拟　·　04</p><h1>静电吸盘异常阶段报告</h1></div><div class="actions"><button id="csv">导出 52 条 CSV</button><button id="pdf">打印报告</button><button class="accent" id="md">导出 8D 简报</button></div></div>
+<div class="layout">
+<article class="panel"><div class="barHeader"><h2>8D 调查记录</h2><span class="status badge"></span></div><p class="small mt" id="notice"></p><div id="disciplines"></div></article>
+<div class="stack">
+<article class="panel"><div class="barHeader"><h2>客户回复草稿</h2><button id="clientTxt">保存文稿</button></div>
+<div class="modes"><button data-draft="first">首轮响应</button><button data-draft="latest">阶段更新</button></div>
+<p id="letter"></p><p class="small mt">仅供沟通练习。不会向客户发送任何内容。</p>
+</article>
+<article class="panel">
+<div class="barHeader"><h2>CR-04 节点</h2><a href="#change">返回变更记录 →</a></div>
+<div id="summary"></div>
+<label for="notes">复盘备注</label><textarea id="notes" rows="3" maxlength="1800" placeholder="写下你要核查的证据和下一步安排，随简报与存档保留。"></textarea>
+<p id="printed" hidden></p>
+</article></div></div>
+</section>
+</main>
+<footer class="wrap"><span>Quality Tracker　/　教学模拟 · 数据仅在本页处理，刷新前请保存进度。</span><span class="numeric">04　/　OFFLINE</span></footer>
+<dialog id="refs"><div class="barHeader"><h2>背景与方法</h2><form method="dialog"><button>关闭</button></form></div>
+<ol id="refsList"></ol><p class="small">专利仅作部件及检测背景参考。案例中的人员、机台、缺陷、点位、上限和响应时限均为教学设定，与相关企业实际事件无关。点击外部链接需要联网。</p></dialog>
+<script src="case.js"></script>
+<script src="brief.js"></script>
+<script src="art.js"></script>
+<script src="film.js"></script>
+<script src="app.js"></script>
+</body></html>

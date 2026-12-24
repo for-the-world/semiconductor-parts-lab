@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>石英件清洗工艺图解 · Quartz Rinse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lab-return" style="background:#07131f;border-bottom:1px solid #233948"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;font:14px/1.6 system-ui,sans-serif"><a style="padding:9px 0" href="../../index.html#projects">← 返回工程作品集</a><a style="padding:9px 0;color:#c3d9e8" href="../../index.html?film=1">▶ 第 01 期短片</a></div></div>
+<header><div class="top wrap">
+<a class="wordmark" href="#film"><svg width="46" height="38" viewBox="0 0 46 38" aria-hidden="true"><g transform="rotate(-22 23 19)" fill="none" stroke-width="2"><ellipse cx="23" cy="21" rx="20" ry="8" stroke="#52e3ca"/><ellipse cx="23" cy="16" rx="20" ry="8" stroke="#adddfa"/><circle cx="35" cy="9" r="3" fill="#ffc27c"/></g></svg>Quartz Rinse</a>
+<nav aria-label="项目内容"><a href="#film">工艺动画</a><a href="#data">数据分析</a><a href="#test">验证计划</a></nav>
+<a class="src" href="https://patents.google.com/patent/CN115069636A/zh" target="_blank" rel="noreferrer">专利原文 ↗</a>
+</div></header>
+<main class="wrap">
+<section id="film">
+ <div class="stage">
+  <div class="player" id="player">
+    <canvas id="screen" width="1600" height="900" aria-label="石英件清洗流程及四个实施例数据分析。使用下方播放按钮或章节选择画面。" tabindex="0"></canvas>
+    <div class="controls">
+     <button id="play" class="solid" aria-label="播放动画">播放</button>
+     <span id="clock" class="number">00:00</span><input type="range" aria-label="动画进度" min="0" max="60" step="0.01" value="0" id="scrub">
+     <span class="number length">01:00</span>
+     <select id="speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+     <button id="full" aria-label="切换全屏">全屏</button>
+    </div>
+  </div>
+  <aside class="chapters">
+    <p class="kicker">PROCESS FILM</p>
+    <h1>石英件清洗</h1>
+    <p class="hint">选择章节可直接跳转</p>
+    <div id="chapters"></div>
+    <p class="limits">仅演示原理。图中石英环、槽体与颗粒轨迹均为示意，不能作为作业指导。</p>
+  </aside>
+ </div>
+ <div class="caption"><div id="spoken" aria-live="polite"></div><a class="accent" href="#data">核对检测数据 →</a></div>
+</section>
+<section id="data" hidden>
+ <div class="titlebar">
+  <div><p class="kicker">CN 115069636 A &nbsp; / &nbsp; [0032]</p><h1>石英件表面金属残留</h1></div>
+  <button id="download">导出 60 对数据 CSV</button>
+ </div>
+ <p class="hint">江苏凯威特斯半导体科技有限公司公开专利中的 4 个实施例。选中任意单元格，查看原始读数、计算过程和同一元素的横向比较。</p>
+ <div class="analysis">
+  <div class="panel gridbox">
+    <div class="modes" id="metrics"><button data-mode="after">清洗后浓度</button><button data-mode="before">清洗前浓度</button><button data-mode="removal">去除率</button></div>
+    <p class="tiny" id="heatnote"></p>
+    <table id="heat"><thead><tr><th>元素</th><th>例 1</th><th>例 2</th><th>例 3</th><th>例 4</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="details"><div class="panel" id="focus" aria-live="polite"></div>
+   <div class="panel compare">
+    <h2>为什么指标会给出不同的排序？</h2>
+    <p>残留浓度反映还剩多少。去除率反映相对起点去掉了多少。同一配方下，初始含量低的元素即使残留很少，去除率也可能较低。</p>
+    <div class="flex"><button id="showNi">看例 2 的镍</button><button id="showCd">看例 2 的镉</button></div>
+    <p class="tiny">去除率根据专利展示的三位小数计算。表格未列独立重复、测量不确定度或客户验收限值，不推断统计显著性和量产合格率。</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="test" hidden>
+ <div class="titlebar">
+  <div><p class="kicker">STUDY PROPOSAL &nbsp; / &nbsp; 未执行</p><h1>如何单独验证浸泡时长的作用？</h1></div>
+  <button id="plan">导出空白试验计划 CSV</button>
+ </div>
+ <p class="hint">专利实施例 1 和 2 同时改变了配方和时长。下面是一份个人研究提案，用于讨论验证方法，未填写实验结果。</p>
+ <div class="twocol">
+  <div class="panel">
+    <h2>双因素全因子设计</h2>
+    <p>把两种配方与两档时长交叉组合。比较同一配方下的长短时差异，再判断时长的影响是否随配方变化。</p>
+    <table class="design">
+    <thead><tr><th>研究因素</th><th>短时</th><th>长时</th></tr></thead>
+    <tbody><tr><th>单组分</th><td>组合 1</td><td>组合 2</td></tr><tr><th>双组分</th><td>组合 3</td><td>组合 4</td></tr></tbody>
+    </table>
+    <p class="tiny">组合编号与专利实施例编号互不对应。具体工艺窗口须由有条件的实验室评审。家庭环境不配制药液、不复现工艺。</p>
+    <label class="chooser">计划批次<select id="blocks"><option value="2">2 批</option><option value="3" selected>3 批</option><option value="4">4 批</option><option value="5">5 批</option></select><span id="samples"></span></label>
+    <p id="orders" class="tiny"></p>
+    <p>每批四个独立样件，每个组合用一件，批内随机排序。对同一件重复读数只能检查测量重复性。批次数是规划示例，实际数量需要依据波动、目标差异和检验能力确定。</p>
+  </div>
+  <div class="panel risks">
+    <h2>用 APQP 思路安排验证节点</h2>
+    <ol>
+    <li><b>明确需求</b>与需求方约定关键元素、残留限值、表面损伤要求和检测方法。未确认限值时只报告测量值。</li>
+    <li><b>评审样件</b>确认石英材质、尺寸、表面状态和初始污染水平可比。记录样件号、批次与初始读数。</li>
+    <li><b>控制过程</b>固定前处理和漂洗条件，核对测量空白、取样位置与再污染风险，保留偏差记录。</li>
+    <li><b>验证效果</b>主指标为单件 15 种元素中最高的清洗后浓度，同时逐项核查关键元素和表面状态。记录时间与用水量。</li>
+    <li><b>跟踪变更</b>用新的独立批次复核候选方案。通过评审后再更新作业文件，并约定复查周期和回退条件。</li>
+    </ol>
+    <p class="tiny">以上为简化策划练习。项目未开展企业 APQP、客户认证或设备操作。</p>
+  </div>
+ </div>
+ <div class="panel notes">
+   <div class="titlebar"><h2>我的技术说明</h2><button id="notesfile">保存为 Markdown</button></div>
+   <p class="tiny">写下自己的判断。文字只保留在当前页面，关闭前请先保存。导出文件不会自动加入源代码。</p>
+   <div class="writes">
+   <label>哪些数据支持选择一个候选方案？<textarea rows="5" id="n1" placeholder="写明指标、数值与单位"></textarea></label>
+   <label>有哪些结论还不能作出？<textarea rows="5" id="n2" placeholder="考虑初始状态和同时变化的因素"></textarea></label>
+   <label>如何验证？何时停止变更？<textarea rows="5" id="n3" placeholder="写明需要取得的证据"></textarea></label>
+   </div>
+ </div>
+ <p class="tiny">方法参考　<a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri333.htm" target="_blank" rel="noreferrer">NIST 全因子设计</a>　<a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm" target="_blank" rel="noreferrer">随机区组</a>　<a href="https://www.aiag.org/training-and-resources/manuals/details/APQP-3" target="_blank" rel="noreferrer">AIAG 产品质量先期策划</a></p>
+</section>
+</main>
+<footer class="wrap"><span>独立学习项目。公开数据来自江苏凯威特斯半导体科技有限公司的专利申请，与该公司无隶属关系。</span><a href="https://patentimages.storage.googleapis.com/4e/18/c8/d7885af37cf454/CN115069636A.pdf#page=5" target="_blank" rel="noreferrer">PDF 第 5 页原表 ↗</a></footer>
+<script src="measurements.js"></script><script src="film.js"></script><script src="app.js"></script>
+</body></html>

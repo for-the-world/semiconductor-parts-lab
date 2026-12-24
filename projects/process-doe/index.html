@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Process DOE · 氧化钇涂层试验设计</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lab-return" style="background:#07131f;border-bottom:1px solid #233948"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;font:14px/1.6 system-ui,sans-serif"><a style="padding:9px 0" href="../../index.html#projects">← 返回工程作品集</a><a style="padding:9px 0;color:#c3d9e8" href="../../index.html?film=3">▶ 第 03 期短片</a></div></div>
+<header><div class="wrap head">
+<a class="logo" href="#film"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><g fill="#70ead5"><rect x="3" y="3" width="17" height="17" rx="3"/><rect x="27" y="3" width="17" height="17" rx="3"/></g><rect x="3" y="26" width="17" height="17" rx="3" fill="#ffb16c"/><rect x="28" y="27" width="15" height="15" rx="2" fill="none" stroke="#ffb16c" stroke-width="2"/></svg>Process DOE</a>
+<nav aria-label="内容"><a href="#film">试验动画</a><a href="#gap">缺失组合</a><a href="#plan">随机排程</a><a href="#effects">效应分析</a></nav>
+<button id="sources" class="link">资料来源 ↗</button>
+</div></header>
+<main class="wrap">
+<noscript>打开浏览器的 JavaScript 功能后即可运行离线演示。</noscript>
+<section id="film">
+<div class="stage">
+<div class="player" id="player">
+<canvas id="screen" width="1600" height="900" tabindex="0" aria-label="双因素试验设计动画。按空格播放或暂停，左右方向键快退或快进五秒。"></canvas>
+<div class="controls">
+<button id="play" class="accent">播放</button><span class="numeric" id="clock">00:00</span>
+<input type="range" aria-label="视频进度" id="scrub" min="0" max="95" step="0.01" value="0">
+<span class="numeric length">01:35</span>
+<select aria-label="播放速度" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="full">全屏</button>
+</div>
+</div>
+<aside class="chapters">
+<p class="eyebrow">PROCESS FILM &nbsp;/&nbsp; 03</p><h1>缺失的第四组</h1>
+<div id="chapters"></div>
+<p class="limit">点击章节跳转。公开读数、假设推演和模拟练习在片中分别标明。</p>
+</aside>
+</div>
+<div class="caption"><p id="spoken" aria-live="polite"></p><a href="#gap">推演第四组 →</a></div>
+</section>
+<section id="gap" hidden>
+<div class="title"><div><p class="eyebrow">01 &nbsp; / &nbsp; CN117626159A</p><h1>第四格变了，判断会变吗？</h1></div><a href="#plan">安排一次完整试验 →</a></div>
+<div class="layout">
+<article class="panel">
+<div class="barHeader"><h2>固含量与喷涂功率</h2><span class="badge" id="caseType"></span></div>
+<div class="legend"><span>20 kW</span><span>30 kW</span><small>刻蚀速率，单位 nm/min</small></div>
+<svg id="whatPlot" class="chart" viewBox="0 0 650 380" role="img" aria-label="固含量与刻蚀速率关系图"></svg>
+<div id="whatText" class="statement"></div>
+<p class="small">圆点为表 2 的读数。虚线和菱形仅在推演时出现。移动滑块，观察高功率下斜率怎样改变。</p>
+</article>
+<article class="panel">
+<div class="barHeader"><h2>补上假设值</h2><button id="patentOnly">只看原表</button></div>
+<div class="matrix">
+<span>功率 ＼ 固含量</span><b>10%</b><b>20%</b>
+<b>20 kW</b><div>实施例 1<strong>2.75</strong></div><div>实施例 2<strong>2.10</strong></div>
+<b>30 kW</b><div>实施例 3<strong>1.45</strong></div><div id="four"><span id="whatKind"></span><strong id="v4"></strong></div></div>
+<label for="assume" class="control"><span>第四格假设值</span><output id="assumeVal"></output></label>
+<input type="range" min="0" max="4" step="0.01" value="0.8" id="assume" aria-label="假设的刻蚀速率，0 至 4 nm/min">
+<div class="modes" id="presets"><button data-val="0.8">平行 0.80</button><button data-val="1.45">持平 1.45</button><button data-val="2.1">反向 2.10</button></div>
+<div id="whatMetrics"></div>
+<details open><summary>为什么不能直接用实施例 4？</summary>
+<p>实施例 4 为 10% 和 20 kW，主气 Ar / O₂ 流量从 25 / 20 改为 35 / 25 NLPM。其 1.50 nm/min 属于另一组条件，无法补进 20% 和 30 kW 这一格。</p></details>
+</article>
+</div>
+</section>
+<section id="plan" hidden>
+<div class="title"><div><p class="eyebrow">02 &nbsp; / &nbsp; RANDOMIZED COMPLETE BLOCKS</p><h1>四种组合，每天各做一次</h1></div><a href="#effects">读图与分析 →</a></div>
+<div class="layout planLayout">
+<div class="panel">
+<h2>生成空白计划</h2>
+<p class="small mt">每次运行独立配制并喷涂一件试样。把试验日作为区组，组内随机排序。</p>
+<div class="inputs">
+<label>试验日数<select id="blocks" aria-label="试验日数"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>随机种子<input id="seed" inputmode="numeric" maxlength="9" value="4321"></label></div>
+<div class="actions"><button class="accent" id="make">生成空白表</button><button id="shuffle">换种子生成</button></div>
+<div class="rule"></div>
+<div class="barHeader"><h2>运行与读数</h2><button id="demo">载入模拟练习</button></div>
+<div class="actions mt"><button id="load">导入 CSV</button><input type="file" id="file" accept=".csv,text/csv" hidden><button id="download">导出当前 CSV</button></div>
+<p id="msg" role="status" class="small mt"></p>
+<p class="small mt">导出后只改最后一列，按 UTF-8 CSV 保存即可导回。空白表示未测。未导出的修改在刷新后丢失。</p>
+<details open><summary>设计前先确认什么？</summary>
+<p>先评估测量重复性、目标差值和所需试验量。3 天只是演示规模。若多件共用同一批悬浮液，要按实际施加工艺的单位重新设计。一个试片上的多个测点不能当作独立重复。</p></details>
+</div>
+<article class="panel runs">
+<div class="barHeader"><h2>组内运行顺序</h2><span class="badge source"></span></div>
+<div class="small mt" id="progress"></div><div id="track"><div></div></div>
+<div id="runs"></div><p class="small mt">蓝绿色为 20 kW，橙色为 30 kW。记录单位为 nm/min。单击区组可展开或折叠。</p>
+</article></div>
+</section>
+<section id="effects" hidden>
+<div class="title"><div><p class="eyebrow">03 &nbsp; / &nbsp; FACTORIAL EFFECTS</p><h1>平均效应有没有掩盖方向？</h1></div>
+<div class="actions"><span class="badge source"></span><button id="export" class="accent">导出分析简报</button><button id="print">打印图表</button></div></div>
+<div id="gapNotice" class="panel" hidden></div>
+<div id="complete"><p hidden id="printed"></p>
+<div class="layout effectsLayout">
+<article class="panel"><div class="barHeader"><h2>按条件比较</h2><div class="modes"><button data-axis="A" aria-pressed="true">看固含量</button><button data-axis="B" aria-pressed="false">看功率</button></div></div>
+<div class="legend" id="eLegend"></div>
+<svg id="meanPlot" viewBox="0 0 650 380" class="chart" role="img" aria-label="按组合显示均值与独立读数"></svg>
+<p class="small">实线与虚线分别对应图例中的两档条件。小点为各次读数，大点为组合均值。同一水平内的小点横向错开，便于观察。</p><p id="caseText" class="statement"></p></article>
+<article class="panel"><div class="barHeader"><h2>效应与 95% 区间</h2><span class="small">nm/min</span></div>
+<svg id="effectsPlot" viewBox="0 0 530 210" class="chart" role="img" aria-label="效应区间相对于零线的位置"></svg>
+<div id="estimates"></div>
+<p id="uncertainty" class="small mt"></p>
+</article></div>
+<div class="layout effectsLayout second">
+<article class="panel"><h2>残差随计划顺序的变化</h2>
+<svg id="resPlot" class="chart" viewBox="0 0 650 248" role="img" aria-label="按计划运行序号绘制残差"></svg>
+<p class="small" id="diag"></p>
+</article>
+<article class="panel">
+<h2>验证建议与试验记录</h2>
+<p class="small mt">固定基体、气体条件和检测方法，用新批次复验四种组合。预先约定有意义的差值、其他质量指标和验收规则。</p>
+<textarea id="notes" rows="3" aria-label="简报备注" maxlength="2000" placeholder="记录你的判断、异常与下一步计划，随简报一起导出。"></textarea><p hidden id="printedNote"></p>
+<details><summary>计算口径与模型限制</summary><p>令 d₁、d₂ 为 20、30 kW 下固含量从 10% 调到 20% 的速率差。A 主效应为 (d₁ + d₂) / 2，AB 交互效应为 (d₂ − d₁) / 2。B 同理按功率高减低。</p><p>区组效应加到四个组合均值上，误差假定独立、等方差且近似正态。每区组每组合仅一次，区组与处理的交互无法独立估计。区间逐项计算，未校正多重比较。</p></details>
+</article>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>Process DOE &nbsp; / &nbsp; 教学与试验策划 · 公开数据、推演与模拟练习分别计算</span><span class="numeric">03 &nbsp; / &nbsp; OFFLINE</span></footer>
+<dialog id="refs"><div class="barHeader"><h2>资料与方法</h2><form method="dialog"><button>关闭</button></form></div>
+<ol>
+<li><a href="https://patents.google.com/patent/CN117626159A/zh" target="_blank" rel="noopener noreferrer">凯威特斯 · CN117626159A 实施例 1 至 4 ↗</a><p>因素水平和气体条件取自实施例。仅摘录工艺比较所需字段。</p></li>
+<li><a href="https://patentimages.storage.googleapis.com/9b/5b/0f/4d17b4678adf99/CN117626159A.pdf#page=6" target="_blank" rel="noopener noreferrer">原始 PDF 第 6 页 · 表 2 ↗</a><p>刻蚀速率单位为 nm/min。专利未给出第四格的实测值。练习数据单独构造。</p></li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm" target="_blank" rel="noopener noreferrer">NIST · 两水平全因子设计 ↗</a>　<a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm" target="_blank" rel="noopener noreferrer">随机区组 ↗</a></li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/pri/section5/pri594.htm" target="_blank" rel="noopener noreferrer">NIST · 交互效应图 ↗</a>　<a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm" target="_blank" rel="noopener noreferrer">t 分布临界值 ↗</a></li>
+</ol><p class="small">仅用于教学与方案评审。未进行设备操作或工艺验证。所有读数只在本页内存处理，打开外部链接才需联网。</p>
+</dialog>
+<script src="doe.js"></script>
+<script src="art.js"></script>
+<script src="film.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,17 @@
+{
+  "name": "coating-lab",
+  "version": "1.0.0",
+  "description": "Interactive yttria plasma spray, cross-section imaging and coating data exploration",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/check.cjs",
+    "smoke": "node scripts/smoke.cjs",
+    "portable": "node scripts/portable.cjs build",
+    "video": "node scripts/render.cjs build",
+    "stills": "node scripts/render.cjs build --stills"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

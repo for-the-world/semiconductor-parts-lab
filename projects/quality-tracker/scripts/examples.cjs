@@ -1,0 +1,20 @@
+// Generate sample handouts from the same records and report functions as the UI.
+const path=require('node:path'),fs=require('node:fs');
+const Q=require('../case.js'),B=require('../brief.js');
+const root=path.resolve(process.argv[2]||'build/examples');
+fs.mkdirSync(root,{recursive:true});
+const write=(name,content)=>fs.writeFileSync(path.join(root,name),content,{encoding:'utf8',flag:'wx'});
+const s=Q.fresh(true);
+write('baseline.csv','\ufeff'+B.csv(s));
+write('initial-response.txt',B.draft(s,true));
+s.actions[3].evidence='V01–V12 三批合计 12 片，最高 12 个，限值与每片判定已复核（模拟）。';
+Q.accept(s,3);
+s.actions[4].evidence='模拟评审记录 Q-05，工作指导文件、培训计划、复查责任与客户意见已逐项登记，仅作案例演示。';
+Q.accept(s,4);
+write('reviewed.json',JSON.stringify(s,null,2));
+Q.revise(s,Q.relapse(),'插入复发情景');
+s.notes='模拟练习。V12 为 F03 的第四片。保留异常时的 T2 和衬垫编号，复核原图与检测条件。对照其他同批件、复核转运履历，并核查旧垫试验的时间顺序影响。恢复演示基准值不能替代实际复验。';
+write('reopened.json',JSON.stringify(s,null,2));
+write('reopened-8D.md',B.markdown(s));
+write('reopened-response.txt',B.draft(s));
+console.log('Six teaching files generated.');

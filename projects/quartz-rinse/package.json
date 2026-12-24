@@ -1,0 +1,15 @@
+{
+  "name": "quartz-rinse",
+  "version": "1.0.0",
+  "description": "Interactive quartz component cleaning and trace metal data visualization",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/check.cjs",
+    "video": "node scripts/render.cjs build",
+    "stills": "node scripts/render.cjs build --stills"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

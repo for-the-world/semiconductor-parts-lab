@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Coating Lab · 氧化钇等离子喷涂</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lab-return" style="background:#07131f;border-bottom:1px solid #233948"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;font:14px/1.6 system-ui,sans-serif"><a style="padding:9px 0" href="../../index.html#projects">← 返回工程作品集</a><a style="padding:9px 0;color:#c3d9e8" href="../../index.html?film=2">▶ 第 02 期短片</a></div></div>
+<header><div class="wrap head">
+<a class="logo" href="#film"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><g fill="#142538" stroke-width="2.2" stroke-linejoin="round">
+<path d="M3 30 24 20 45 30 24 41Z" stroke="#6e91c1"/><path d="M3 23 24 13 45 23 24 34Z" stroke="#97dcff"/><path d="M3 16 24 6 45 16 24 27Z" stroke="#ffb06b" fill="#583e31"/></g></svg>Coating Lab</a>
+<nav aria-label="内容"><a href="#film">工艺动画</a><a href="#stack">分层剖面</a><a href="#pores">孔隙测量</a><a href="#compare">性能对比</a></nav>
+<button id="sources" class="link">资料来源 ↗</button>
+</div></header>
+<main class="wrap">
+<noscript>打开浏览器的 JavaScript 功能后即可运行离线演示。</noscript>
+<section id="film">
+<div class="stage">
+<div class="player" id="player">
+<canvas id="screen" width="1600" height="900" tabindex="0" aria-label="氧化钇喷涂动画。按空格播放或暂停，左右方向键快退或快进五秒。"></canvas>
+<div class="controls">
+<button id="play" class="accent">播放</button><span class="numeric" id="clock">00:00</span>
+<input type="range" aria-label="视频进度" id="scrub" min="0" max="76" step="0.01" value="0">
+<span class="numeric length">01:16</span>
+<select aria-label="播放速度" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="full">全屏</button>
+</div>
+</div>
+<aside class="chapters">
+<p class="eyebrow">PROCESS FILM &nbsp;/&nbsp; 02</p><h1>氧化钇等离子喷涂</h1>
+<div id="chapters"></div>
+<p class="limit">示意图解释工艺原理，具体性能来自两份独立研究。点击章节可跳转。</p>
+</aside>
+</div>
+<div class="caption"><p id="spoken" aria-live="polite"></p><a href="#stack">查看双层结构 →</a></div>
+</section>
+<section id="stack" hidden>
+<div class="title"><div><p class="eyebrow">CN 118086820 B &nbsp; / &nbsp; 实施例 1</p>
+<h1>两层氧化钇是怎样叠起来的？</h1></div><button id="resetModel">重置视角</button></div>
+<div class="layout">
+<div class="panel modelPane">
+<canvas id="model" width="1200" height="900" aria-label="双层截面正投影图，可左右拖动或使用旋转滑块调整角度。"></canvas>
+<p class="small">左右拖动旋转。为便于观察，层厚已放大，涂层颜色为示意。铝基体厚度未标定。</p>
+</div>
+<div class="panel">
+<p class="eyebrow">COATING STACK</p><h2>按沉积顺序拆解</h2>
+<div class="modes" id="layers">
+<button data-stage="0">铝基体</button><button data-stage="1">加 APS 层</button><button data-stage="2">加 SPS 层</button>
+</div>
+<div class="reading" id="thickness"></div><p class="small">当前显示的涂层标称厚度之和</p>
+<p class="explain" id="stageInfo"></p>
+<label class="control" for="turn">旋转角度 <output id="turnOut"></output></label><input id="turn" type="range" min="-60" max="60" step="1" value="28">
+<label class="control" for="split">层间分离程度 <output id="splitOut"></output></label><input id="split" type="range" min="0" max="100" step="1" value="90">
+<p class="small">分层仅用于观察顺序。实际涂层彼此接触，拖开不会改变标称厚度。</p>
+<div class="actions"><button id="join">合拢各层</button><a href="#compare" id="inspectDual">查看双层试样数据 →</a></div>
+</div>
+</div>
+</section>
+<section id="pores" hidden>
+<div class="title"><div><p class="eyebrow">IMAGE ANALYSIS &nbsp; / &nbsp; 灰度阈值</p><h1>截面里有多少暗区？</h1></div>
+<div class="actions"><button id="loadLocal">打开本地截面图</button><input type="file" accept="image/png,image/jpeg,image/webp" hidden id="files" multiple><button id="useDemo">恢复合成图</button></div>
+</div>
+<p class="small">本地分析使用 PNG、JPEG 或 WebP，最多 5 张等尺寸的不透明图片。请选择只包含涂层的同倍率视野，排除界面、标尺与文字。图像不会上传。</p>
+<p id="announce" role="status" hidden></p>
+<div class="layout">
+<div class="panel labImage">
+<div class="barHeader"><h2 id="imageName">合成练习图</h2><span id="imgSize" class="numeric"></span></div>
+<div class="modes" id="frames"></div>
+<div class="photo"><canvas id="micrograph" width="720" height="414" aria-label="原图与橙色阈值掩膜对照"></canvas></div>
+<div class="barHeader"><span class="tag"><i></i>候选暗区</span><span class="small" id="imgLabel"></span></div>
+<label class="control" for="wipe">遮罩显示范围 <output id="wipeOut"></output></label><input type="range" min="0" max="100" value="66" id="wipe">
+<p class="small">拖动滑块核对原图。面积占比始终按完整视野计算。</p>
+</div>
+<div class="panel">
+<p class="eyebrow" id="kind">合成图练习</p>
+<h2>当前视野暗区面积占比</h2><div class="reading" id="pct"></div>
+<div id="counts" class="numeric"></div>
+<label class="control" for="threshold">灰度阈值 T <output id="thresholdOut"></output></label><input type="range" min="0" max="255" value="85" step="1" id="threshold">
+<p class="small">灰度小于 T 的像素占比。阈值越高，标记的区域通常越大。</p>
+<div class="sensitivity" id="sens"></div>
+<div class="barHeader mean"><span id="meanTitle">视野均值</span><b id="mean"></b></div>
+<p class="small" id="warning"></p>
+<div class="actions"><button id="downloadPores" class="accent">导出测量 CSV</button><button id="defaultT">重置阈值</button></div>
+</div></div>
+</section>
+<section id="compare" hidden>
+<div class="title"><div><p class="eyebrow">EVIDENCE &nbsp; / &nbsp; 14 组样件</p><h1>孔隙率与刻蚀速率</h1></div>
+<div class="actions"><button id="downloadData">导出本表 CSV</button><button id="downloadNote" class="accent">保存比较简报</button></div></div>
+<div class="modes" id="patents"><button data-set="dual">双层涂层 · 9 组</button><button data-set="phase">晶相与刻蚀 · 5 组</button></div>
+<div class="barHeader sourceRow"><p id="scope" class="small"></p><a id="ref" target="_blank" rel="noreferrer"></a></div>
+<div class="dataGrid">
+<div class="panel plotPane"><div class="barHeader"><h2>选择点来查看试样</h2><span class="small" id="yLabel">刻蚀速率（nm/min）</span></div>
+<svg id="plot" aria-label="孔隙率与刻蚀速率散点图，点击数据点可选择试样" viewBox="0 0 650 406"></svg>
+<p class="small">坐标轴按两项研究各自的范围绘制。橙色点为选中样件，蓝色点为参照。差值按前者减后者计算。</p>
+</div>
+<div class="panel selection">
+<div class="choose"><label>选中样件<select id="row"></select></label><button id="swap" aria-label="交换样件和参照" title="交换样件和参照">⇄</button><label>参照样件<select id="against"></select></label></div>
+<div id="diff"></div><p class="small" id="compareText"></p>
+</div>
+</div>
+<div class="panel raw">
+<div class="barHeader"><h2>原始读数</h2><span class="small">选中行可切换样件</span></div>
+<div class="scroll"><table id="dataTable"></table></div>
+<details><summary>怎样继续验证这组差异？</summary>
+<p id="follow"></p>
+<label for="memo">写下你的判断，随比较简报一起保存。两份研究的笔记分开保留，关闭页面前请下载。</label>
+<textarea id="memo" rows="3" maxlength="8000" placeholder="优先观察哪个指标？还需要哪些对照、重复和验收依据？"></textarea></details>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>独立学习项目。数据来自江苏凯威特斯半导体科技有限公司的公开专利。原理示意与图像练习不代表企业现场操作。</span><span class="numeric">COATING LAB &nbsp; / &nbsp; 1.0</span></footer>
+<dialog id="refs"><div class="barHeader"><h2>资料来源</h2><form method="dialog"><button>关闭</button></form></div>
+<ol>
+<li><a target="_blank" rel="noreferrer" href="https://patents.google.com/patent/CN118086820B/zh">双层氧化钇涂层 · CN118086820B ↗</a><p>实施例 1 的层厚见 [0059]、[0060]。9 组样件的 5 项读数见 <a href="https://patentimages.storage.googleapis.com/86/06/a2/cc9b463925c012/CN118086820B.pdf#page=8" target="_blank" rel="noreferrer">PDF 第 8 页</a>。</p></li>
+<li><a target="_blank" rel="noreferrer" href="https://patents.google.com/patent/CN117626159A/zh">立方相氧化钇涂层 · CN117626159A ↗</a><p>相含量、截面孔隙率、刻蚀速率及测量方法见 <a href="https://patentimages.storage.googleapis.com/9b/5b/0f/4d17b4678adf99/CN117626159A.pdf#page=6" target="_blank" rel="noreferrer">PDF 第 6 页</a>。动画和测量练习采用程序生成的合成示意图。</p></li>
+<li><a target="_blank" rel="noreferrer" href="https://www.mdpi.com/2079-6412/13/3/622">颗粒撞击与铺展原理 ↗</a>　<a target="_blank" rel="noreferrer" href="https://www.mdpi.com/2311-5521/5/4/224">悬浮液雾化原理 ↗</a><p>两篇论文用于说明通用机理。性能数据仅取自以上两份专利。</p></li>
+</ol></dialog>
+<script src="evidence.js"></script><script src="micro.js"></script><script src="art.js"></script><script src="film.js"></script><script src="app.js"></script>
+</body></html>
